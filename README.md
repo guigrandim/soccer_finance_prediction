@@ -52,9 +52,29 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
+### Dados do piloto do Brasileirão
+
+O piloto usa os scouts e a pontuação por rodada de `data/raw/cartola/`, o CSV parcial de 2026 em `data/raw/sofascore/` e as tabelas de valores de mercado e taxas divulgadas em `data/raw/transfermarkt/`. Use `BRA1` para identificar a Série A brasileira no Transfermarkt.
+
+Os scouts do Cartola definem as métricas do piloto. Para expandir a outras ligas, registre os dados por jogador e partida e confira a definição de cada scout antes de aplicar os pesos do Cartola da temporada escolhida. Métricas sem equivalente confirmado ficam ausentes. Compare a pontuação calculada com a pontuação publicada nas rodadas do Brasileirão com cobertura nas duas fontes.
+
+### Coleta opcional de scouts
+
+O projeto adota o [ScraperFC](https://github.com/oseymour/ScraperFC) para consultar os scouts do SofaScore em ligas e temporadas com cobertura. Instale a dependência opcional de coleta com:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[scout]"
+```
+
+Em uma coleta autorizada, use `scrape_player_match_stats` para obter os scouts por jogador e partida. A granularidade de partida permite agregar por rodada e aplicar os pesos do Cartola aos scouts com definição equivalente. Para conferência, use `scrape_player_league_stats` com `accumulation="total"` para obter os totais por jogador na liga e temporada. Consulte a [lista de competições do ScraperFC](https://github.com/oseymour/ScraperFC/blob/v4.5.0/src/ScraperFC/comps.yaml) e a [documentação do módulo SofaScore](https://scraperfc.readthedocs.io/en/stable/sofascore.html).
+
+Salve os arquivos originais em `data/raw/sofascore/` e registre liga, temporada, data da coleta e IDs da partida, do jogador e do clube.
+
+Na versão 4.5.0, o Brasileirão fica fora do catálogo de coleta por liga do módulo SofaScore. O método por partida aceita um ID ou URL do SofaScore e pode ser avaliado para complementar o piloto em uma coleta autorizada.
+
 ## 📊 Resultados
 
-A estrutura do projeto, o ambiente Python e a metodologia inicial estão preparados. O conjunto de dados, o treinamento e os resultados empíricos ainda estão pendentes.
+A estrutura do projeto, o ambiente Python e a metodologia inicial estão preparados. As bases brutas do piloto foram baixadas localmente. A integração dos dados, o treinamento e os resultados empíricos ainda estão pendentes.
 
 ## ✅ Conclusões
 
