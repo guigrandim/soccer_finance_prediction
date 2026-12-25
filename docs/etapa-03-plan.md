@@ -1,6 +1,6 @@
 # Etapa 03 — Plano de execução de Data Quality
 
-**Status:** escopo aprovado. Bloco 03.7 executado e em validação.  
+**Status:** escopo aprovado; subetapas 03.1?03.7 validadas; 03.8 pendente.
 **Objetivo:** auditar o Cartola e verificar, em escopo reduzido, se as avaliações públicas do Transfermarkt permitem uma futura calibração em euros.  
 **Ambiente:** `notebooks/soccer_finance.ipynb`, kernel do `.venv` e MCP `soccer-jupyter`.  
 **Especificação:** [etapa-03-spec.md](etapa-03-spec.md).

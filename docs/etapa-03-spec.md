@@ -1,6 +1,6 @@
 # Etapa 03 — Especificação de Data Quality
 
-**Status:** escopo aprovado. Bloco 03.7 em validação.
+**Status:** etapa aprovada at? 03.7; 03.8 pendente.
 
 ## Objetivo
 
