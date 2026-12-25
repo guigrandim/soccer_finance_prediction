@@ -1,6 +1,6 @@
 # Etapa 03 — Especificação de Data Quality
 
-**Status:** etapa aprovada at? 03.7; 03.8 pendente.
+**Status:** stage 03.7 approved; 03.8 pending.
 
 ## Objetivo
 

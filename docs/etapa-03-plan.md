@@ -1,6 +1,6 @@
 # Etapa 03 — Plano de execução de Data Quality
 
-**Status:** escopo aprovado; subetapas 03.1?03.7 validadas; 03.8 pendente.
+**Status:** scope approved; 03.1-03.7 validated; 03.8 pending.
 **Objetivo:** auditar o Cartola e verificar, em escopo reduzido, se as avaliações públicas do Transfermarkt permitem uma futura calibração em euros.  
 **Ambiente:** `notebooks/soccer_finance.ipynb`, kernel do `.venv` e MCP `soccer-jupyter`.  
 **Especificação:** [etapa-03-spec.md](etapa-03-spec.md).
@@ -47,7 +47,7 @@ Antes da primeira edição, obter aprovação da especificação e do plano. Con
 
 - [x] Salvar as estatísticas numéricas, a cardinalidade e os gráficos de posição, status, participação e clubes. O recorte preliminar de 2023–2024 tem 57.587 registros de Cartola e 2.575 avaliações BRA1, antes do vínculo. A mediana é C$ 4,15 no Cartola e EUR 2 milhões nas avaliações públicas. Essas medianas vêm de populações ainda não vinculadas.
 - [x] Investigar os extremos de scouts. Nos 16.600 pares elegíveis do treino preliminar, a diferença dos pontos de scout entre rodadas coincidiu com a pontuação publicada em todos os pares. A soma bruta da linha coincidiu em 528 pares. Isso sustenta a leitura de scouts acumulados nesse recorte. Para construir desempenho por rodada, testar diferenças por scout em pares consecutivos e tratar inícios de temporada, transferências, valores ausentes e lacunas antes de usar os resultados. O diagnóstico de zeros do 03.5 precisa dessa distinção entre totais acumulados e ações da rodada.
-- [ ] Obter validação de 03.7 antes de iniciar 03.8.
+- [x] Obter validação de 03.7 antes de iniciar 03.8.
 
 ## 03.8 — Separação inicial
 
