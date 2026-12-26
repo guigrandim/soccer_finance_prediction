@@ -199,3 +199,8 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Estado local do servidor MCP do Jupyter
+.jupyter/
+.jupyter_ystore.db
+
