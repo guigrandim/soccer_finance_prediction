@@ -45,7 +45,8 @@
 ### 04 — Inteligência de negócio
 
 - **04.1 – Mapa de hipóteses.** Crie um mapa no notebook ligando a variável resposta às possíveis alavancas de desempenho, disponibilidade, posição e contexto. Distinga associação de causalidade.
-- **04.2 – Hipóteses de negócio.** Formule perguntas testáveis, ranqueie por relevância para o clube e selecione as cinco primeiras para a análise bivariada da etapa 06.2. Uma hipótese possível é se jogadores com mais ações decisivas recebem maior avaliação entre comparáveis, mesmo com menor pontuação geral.
+- **04.2 – Hipóteses iniciais de negócio.** Formule perguntas testáveis a partir do mapa, com medida, direção esperada e grupo comparável. Priorize por relevância para o clube, qualidade da medida e cobertura.
+- **04.3 – Análise descritiva das alavancas.** Use as quatro temporadas do Cartola como contexto de negócio, em conjunto e por temporada. Compare proporções de valorização, desvalorização e estabilidade e a magnitude da variação, com registros e atletas distintos. Refine e selecione cinco hipóteses para a Etapa 06.2. Preserve os cortes congelados para as demais etapas. Fundamente a seleção de features, janelas e modelos em treino e validação.
 
 ### 05 — Feature Engineering
 
@@ -55,7 +56,7 @@
 ### 06 — Análise exploratória
 
 - **06.1 – Univariada.** Examine faltantes, variabilidade, distribuição e extremos com gráficos de distribuição e boxplots. Destaque casos que podem afetar o modelo.
-- **06.2 – Bivariada.** Responda às cinco hipóteses selecionadas na etapa 04.2 com gráficos e tabelas. Para cada hipótese, escreva a pergunta, o veredito (verdadeira, falsa ou inconclusiva), a evidência quantificada e sua interpretação. Finalize com a tabela `Hipótese | Pergunta | Resposta | Justificativa | Relevância`.
+- **06.2 – Avaliação das cinco hipóteses.** Avalie as cinco hipóteses priorizadas no 04.3 com as comparações definidas, gráficos e tabelas. Para cada hipótese, apresente a pergunta, o veredito (sustentada, contrariada ou inconclusiva), a evidência quantificada e sua interpretação. Rotule como exploratórios os resultados que reutilizem as observações do 04.3. Finalize com a tabela `Hipótese | Pergunta | Resposta | Justificativa | Relevância`.
 - **06.3 – Multivariada.** Use heatmaps de correlação entre explicativas numéricas e de associação entre categóricas, com V de Cramér quando aplicável. Para relações mistas, use uma medida apropriada se necessário. Avalie autocorrelação temporal separadamente.
 
 ### 07 — Data Preparation
