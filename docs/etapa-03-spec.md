@@ -54,3 +54,7 @@ Manter uma relação de um para um entre os IDs aceitos. Permitir evidência de 
 ### 03.11 — Elegibilidade temporal
 
 Na triagem inicial, exigir ao menos uma participação explícita, com clube e rodada alinhados, na mesma temporada da avaliação. Estimar a disponibilidade como o dia seguinte ao último jogo da rodada e exigir uma data estritamente anterior à avaliação. A regra aproxima a disponibilidade dos scouts. A confirmação das datas e a elegibilidade pelas janelas finais de features ainda precisam ser verificadas.
+
+### 03.12 — Revisão das regras e correções do Cartola
+
+Usar [Regras do Cartola](regras-cartola.md) como referência de domínio. Conferir consistência por posição e temporada, corrigir somente campos com evidência e documentar as exceções válidas. Exportar uma cópia analítica com os indicadores e as correções, preservando o CSV bruto.

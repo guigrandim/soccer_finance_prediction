@@ -82,3 +82,8 @@ Antes da primeira edição, obter aprovação da especificação e do plano. Con
 - [x] Registrar a decisão aprovada de usar a rota desempenho → cartoletas → euros como abordagem principal. Depois da exclusão das 703 linhas divergentes, há 56.884 registros candidatos do Cartola no treino, antes dos filtros de features. A comparação em euros parte das 506 avaliações candidatas de treino, 451 de validação e 269 de teste. Conferir também o número de atletas distintos por posição antes de segmentar a calibração.
 - [ ] Na Etapa 09, gerar previsões em cartoletas fora da amostra com cortes cronológicos e ajustar no treino a mediana da razão euros/cartoleta e a alternativa logarítmica. Comparar as duas com uma referência simples por posição e o modelo direto em euros nas mesmas observações de 2025, usando MAE em euros. Reservar 2026 para a avaliação final.
 - [x] Validação explícita do 03.11 e encerramento da Etapa 03 registrados.
+
+### 03.12 — Revisão das regras e correções do Cartola
+
+- [x] Conferir os pesos por temporada e a aplicabilidade das ações com [Regras do Cartola](regras-cartola.md) e o CSV. A auditoria confirmou SG para as posições 1 a 3 e identificou dois casos de goleiro improvisado que explicam os 64 registros acumulados de GS em jogadores de linha. Preservar scouts e pontuações publicados.
+- [x] Executar pelo MCP e exportar `data/interim/dataset_cartola_auditado.csv`. A cópia tem 114.287 linhas após a exclusão já aprovada de 703 registros. Corrigir os clubes dos dois técnicos da rodada 18 de 2023. Registrar indicadores de aplicabilidade, os dois jogos com goleiro improvisado e o bloqueio da rodada anterior. Conferir unicidade da chave e consistência de SG. Preservar o arquivo bruto.

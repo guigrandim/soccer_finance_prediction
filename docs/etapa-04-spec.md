@@ -1,6 +1,6 @@
 # Etapa 04 — Inteligência de negócio
 
-**Status:** escopo aprovado com análise descritiva nas quatro temporadas.
+**Status:** Etapa 04 concluída e validada.
 
 ## Pergunta
 

@@ -5,6 +5,7 @@
 - Este projeto estima uma referência de preço por posição e função a partir do desempenho em campo. A pergunta de negócio é: **o que o atleta precisa entregar para justificar seu custo diante das alternativas disponíveis?**
 - Use os scouts históricos do Cartola FC para aprender uma referência em cartoletas e calibre a passagem para euros com avaliações históricas do Transfermarkt. Compare essa abordagem com um modelo que estime euros diretamente a partir dos scouts e do contexto.
 - Confirme os caminhos e a cobertura no `README.md` e em `docs/metodologia.md`. A fonte principal é `data/raw/cartola/dataset_cartola_raw.csv`. Preserve os dados brutos. Para cruzar fontes, valide identidade, clube e data. Use apenas informação disponível na data de corte da análise.
+- Antes de trabalhar com dados do Cartola, consulte `docs/regras-cartola.md` para entender a pontuação, a aplicação dos scouts por posição e como os preços variam no fantasy game.
 - Valor de mercado, taxa de transferência, remuneração e custo total são medidas distintas. Se a calibração usar avaliações públicas, chame a saída de referência de mercado. Valide uma referência de taxa com operações comparáveis efetivamente pagas. Calcule custo total com as parcelas disponíveis da operação, no mesmo horizonte para todas as alternativas.
 - Use euros na precificação. Apresente o benefício financeiro e os custos do projeto também em dólares, com fonte, data da taxa de câmbio e convenção registradas. O ROI permanece um percentual.
 
@@ -39,6 +40,7 @@
 - **03.4 – Check NA.** Mostre faltantes por coluna e, quando relevante, por temporada ou posição. Separe ausência de registro, ausência de participação e zero observado.
 - **03.5 – Fillout NA.** Justifique cada tratamento. Se remover linhas, informe onde, quantas e a porcentagem removida. Deixe imputações aprendidas para o pipeline da etapa 07.
 - **03.6 – Change Types.** Corrija tipos e confira faixas, unidades, duplicatas, consistência lógica e extremos. Distinga evento plausível de erro de registro.
+- Revise a consistência do CSV com as regras do Cartola, incluindo pesos por temporada, ações aplicáveis por posição e exceções verificadas. Registre a evidência e aplique correções confirmadas em uma cópia analítica.
 - **03.7 – Descriptive Statistical.** Separe `num_attributes` e `cat_attributes`. Para numéricas, mostre mínimo, máximo, amplitude, média, mediana, desvio padrão, assimetria e curtose. Para categóricas, apresente cardinalidade, contagens e gráficos de distribuição.
 - **03.8 – Separação inicial.** Ao terminar as verificações de qualidade, congele os cortes cronológicos de treino, validação e teste. Proteja o teste de EDA orientada pelo alvo, criação aprendida de features e seleção de modelos. A etapa 07 aplica os mesmos cortes ao conjunto preparado e exporta o teste.
 
@@ -49,6 +51,7 @@
 - **04.3 – Análise descritiva das alavancas.** Use as quatro temporadas do Cartola como contexto de negócio, em conjunto e por temporada. Compare proporções de valorização, desvalorização e estabilidade e a magnitude da variação, com registros e atletas distintos. Refine e selecione cinco hipóteses para a Etapa 06.2. Preserve os cortes congelados para as demais etapas. Fundamente a seleção de features, janelas e modelos em treino e validação.
 
 ### 05 — Feature Engineering
+
 
 - Crie features disponíveis na data de corte e reproduzíveis na aplicação, como médias em janelas, participação, medidas por partida ou por 90 minutos quando houver minutos confiáveis, e indicadores por posição.
 - Documente janela, denominador, tratamento de ausência e motivação de cada feature. Verifique multicolinearidade e redundância entre scouts, pontos por scout e pontuação total. Exclua variáveis que revelem o alvo, como valorização contemporânea quando ela reconstrói o preço usado como resposta. Use apenas atributos disponíveis na inferência.
