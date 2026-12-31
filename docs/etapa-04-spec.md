@@ -4,7 +4,9 @@
 
 ## Pergunta
 
-Quais condições observáveis estão associadas à valorização, à desvalorização ou à estabilidade do preço de um atleta entre rodadas do Cartola? Usar essas condições para formular hipóteses sobre o que o atleta precisa entregar para justificar seu custo diante de alternativas comparáveis.
+Quais condições observáveis estão associadas à valorização, à desvalorização ou à estabilidade do preço de um atleta entre rodadas do Cartola? Usar essas condições para formular hipóteses sobre a pergunta central do projeto.
+
+**O que um atleta precisa entregar para justificar seu custo quando analisamos seu desempenho técnico?**
 
 ## Respostas e escopo
 
@@ -40,3 +42,7 @@ Investigar os padrões nas quatro temporadas, incluindo resultados por ano e por
 - Cada ramo se apoia em campos observados ou medidas propostas com regra explícita. O mapa distingue evidência já observada, hipótese e variáveis ainda sem cobertura confirmada.
 - A variação contemporânea, a pontuação contemporânea e o mínimo para valorizar são documentados segundo o momento de disponibilidade. Para prever o preço antes de uma rodada, usar somente informação disponível na data de corte. A análise observacional estima associações.
 - A lista final identifica as cinco hipóteses prioritárias e especifica como serão avaliadas no 06.2.
+
+## Revalidação após a 03.14.3
+
+Recalculadas as comparações na base auditada. O mapa continua descrevendo variação por rodada. Y1 mede preço mediano nas atuações. As quatro temporadas já foram exploradas. Mantidas H1, H2, H4, H6 e H8. Em H5, os scouts por partida substituem a subtração dos acumulados brutos. Para meias de preço anterior acima de C$ 5 até C$ 10 e mais de quatro até seis pontos, os pares com G e A conhecidos são 111/116, 177/179, 240/258 e 223/228 de 2023 a 2026, incluindo zeros inferidos.

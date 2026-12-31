@@ -4,7 +4,9 @@
 
 ## Decisão do clube
 
-O piloto apoia o scout na avaliação do preço de um atleta. A pergunta principal é: dado o que o atleta produziu em campo, quanto ele vale em cartoletas, qual é a referência equivalente em euros e onde o valor de mercado publicado se encontra em relação a ela?
+O piloto apoia o scout na avaliação do preço de um atleta.
+
+**O que um atleta precisa entregar para justificar seu custo quando analisamos seu desempenho técnico?**
 
 Avalie o atleta na data de corte do perfil. Use comparáveis da mesma posição e função quando houver cobertura. Compare a estimativa em euros com a última avaliação pública vigente na data de corte. Mostre a data da publicação e sinalize coberturas insuficientes ou avaliações que excedam o limite de defasagem definido antes da análise. Use taxas ou custos contratuais em análises próprias.
 

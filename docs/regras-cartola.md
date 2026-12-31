@@ -49,7 +49,7 @@ Em um pênalti perdido, o placar do lance pode combinar PP com FF, FD ou FT. O t
 ## Uso no notebook e no modelo
 
 - Distinguir **ação inaplicável**, **zero observado**, **scout desconhecido** e **sem exposição** (o jogador não participou). Uma média por ação usa as partidas em que o jogador participou, a ação era aplicável e o scout é conhecido. Por exemplo, a cobertura de SG deve usar goleiros, laterais e zagueiros elegíveis no denominador.
-- Os contadores brutos podem ser acumulados e carregados entre rodadas. Para calcular ações da partida, comparar registros consecutivos do mesmo atleta, temporada e clube conforme o 05.1. Dois contadores válidos e iguais sustentam zero na rodada. Quando um contador estiver ausente, preservar o desconhecido. Usar a reconciliação com a pontuação publicada para conferir o par.
+- Os contadores brutos podem ser acumulados e carregados entre rodadas. Para calcular ações da partida, comparar registros consecutivos do mesmo atleta, temporada e clube conforme o 05.1. Dois contadores válidos e iguais sustentam zero na rodada. Preservar ausências salvo nas condições documentadas abaixo. Usar a reconciliação com a pontuação publicada para conferir o par.
 - Comparações de pontos entre temporadas devem considerar os pesos de DE e DS. Contagens de ações e pontos derivados têm informação redundante. Avaliar essa redundância no treino e preservar os pesos originais para a reconciliação de cada ano.
 - A pontuação individual publicada, a variação de preço em cartoletas e o valor de mercado em euros são medidas distintas. Capitão e banco de reservas influenciam o placar da equipe virtual e ficam fora da reconstrução de scouts do atleta. Mudanças no preço são estudadas com a variação publicada por rodada. [Como jogar Cartola](https://ge.globo.com/cartola/tutoriais/noticia/2025/03/13/como-jogar-cartola-saiba-criar-a-sua-conta-e-escalar-seu-time.ghtml)
 
@@ -57,3 +57,9 @@ Em um pênalti perdido, o placar do lance pode combinar PP com FF, FD ou FT. O t
 
 - O preço é expresso em cartoletas. A variação publicada indica a diferença registrada para a rodada. O tutorial do Cartola relaciona boas pontuações à valorização provável. As parciais de preço podem mudar conforme os jogos da rodada avançam e outros atletas pontuam. A documentação consultada descreve o comportamento, com fórmula exata de preço pendente de confirmação. [Tutorial](https://ge.globo.com/cartola/tutoriais/noticia/2024/04/02/como-jogar-cartola-aprenda-a-criar-a-sua-conta-e-escalar-o-seu-time.ghtml) · [Valorização nas parciais](https://ge.globo.com/cartola/pro/noticia/2023/08/16/cartola-mostra-resumo-de-ligas-depois-das-rodadas-veja-outras-novidades-para-o-returno.ghtml)
 - No 04.3, atletas com pontuações semelhantes tiveram frequências de alta diferentes por faixa de preço anterior. O padrão é uma associação observada no Cartola e é avaliado na H2. Preço e variação da própria rodada são informações a conferir quanto à data de corte antes de qualquer uso na modelagem.
+
+## Reconstrução por partida · 03.13.1
+
+Na cópia auditada, exigir o mesmo atleta, temporada e clube, rodadas consecutivas alinhadas, participação confirmada, avanço de exatamente uma partida, contadores sem regressão e pontuação reconciliada pelos pesos da temporada e pelos pontos publicados. Bloquear diferenças de várias partidas mesmo quando a soma coincidir.
+
+Para ação aplicável, contadores iguais observados geram zero observado. Se nem o contador nem seus pontos apareceram até a rodada, registrar zero inferido. Aceitar a primeira contagem positiva com peso conferido. Preservar desconhecidos e ações inaplicáveis separadamente. A inferência é uma hipótese baseada no CSV. Consultar partida_*, origem_*, motivo_par e avanco_jogos para auditoria.

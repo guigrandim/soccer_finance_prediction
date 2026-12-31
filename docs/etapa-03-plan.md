@@ -87,3 +87,51 @@ Antes da primeira edição, obter aprovação da especificação e do plano. Con
 
 - [x] Conferir os pesos por temporada e a aplicabilidade das ações com [Regras do Cartola](regras-cartola.md) e o CSV. A auditoria confirmou SG para as posições 1 a 3 e identificou dois casos de goleiro improvisado que explicam os 64 registros acumulados de GS em jogadores de linha. Preservar scouts e pontuações publicados.
 - [x] Executar pelo MCP e exportar `data/interim/dataset_cartola_auditado.csv`. A cópia tem 114.287 linhas após a exclusão já aprovada de 703 registros. Corrigir os clubes dos dois técnicos da rodada 18 de 2023. Registrar indicadores de aplicabilidade, os dois jogos com goleiro improvisado e o bloqueio da rodada anterior. Conferir unicidade da chave e consistência de SG. Preservar o arquivo bruto.
+
+## 03.13 — Auditoria das primeiras contagens
+
+1. Transições validadas. O diagnóstico descritivo de 2023–2026 encontrou primeiras contagens positivas nos 19 scouts, sem reduções nem retornos a ausente. Em 2023, a participação era desconhecida em 214 dos 311 primeiros registros de G e 178 dos 289 de A. Em 2024, os 317 de G e 285 de A tinham participação confirmada.
+2. A diferença dos pontos acumulados coincidiu com os pontos publicados nos 1.159 candidatos de 2023 e 4.172 de 2024. Em 2025, DS teve 405 de 575 (70,4%). Manter essa divergência em investigação, sem ajustar a regra pelo teste.
+3. Segunda conferência apenas no treino. Recalcular pontos pelas contagens e pesos documentados, simulando zero para ausentes apenas na soma. Conferir primeira ocorrência, clube, alinhamento, posição, participação e avanço de um jogo. Passaram 1.159 registros em 910 atuações em 2023 e 4.168 em 2.850 atuações em 2024, incluindo ao todo 382 registros de G e 375 de A. Quatro registros de 2024 mudaram de clube apesar da pontuação compatível. Alex Santana (85465, R17), Dudu (97133, R23) e Patrick de Paula (107172, R24) iniciaram DS, e Dudu também FC. Excluir esses pares da recuperação. Uma atuação corresponde a atleta, temporada e rodada.
+
+4. Regra experimental validada pelo usuário para 2023–2024. A aplicação em 05.1 recuperou 5.327 registros de scout em 3.760 atuações, preservando os 16.600 pares e as ausências anteriores. O impacto nas médias está no [plano da Etapa 05](etapa-05-plan.md).
+
+## 03.13.1 — Diagnóstico dos zeros implícitos
+
+1. Medir no treino as sequências vazias e a concordância com o placar. Relatar o histórico até o fim do campeonato separadamente.
+2. Auditar as divergências de 2025 por rodada e avanço dos jogos, sem ajuste de modelos.
+3. Em 05.3, simular zeros sob condições estritas, comparar com as médias atuais e com o denominador de todas as participações nos mesmos perfis e apresentar limites para validação.
+
+**Execução pelo MCP, aguardando validação.** No treino, 42.839 células de 2023 e 90.314 de 2024 são compatíveis com zero em 16.600 atuações. Entre elas estão 8.705 de G e 9.461 de A. O placar recalculado confere em todas sob a hipótese de zero. A conferência usa a mesma fonte e não prova cada evento. Entre 1.176 combinações atleta-temporada com registro na rodada 38 e ao menos um par elegível, 602 nunca apresentaram registro de G e 648 de A. O diagnóstico do fim da temporada não orienta o preenchimento de cortes anteriores.
+
+Na auditoria de 2025, entre rodadas contíguas com participação atual confirmada, houve 10.523 pares com avanço de um jogo e nenhuma divergência de pontos. Todos os 244 avanços de zero para dois jogos ocorreram na rodada 2. Houve 229 divergências e 15 coincidências. Em DS, as 170 divergências das 575 primeiras contagens ocorreram entre os 179 avanços de dois jogos. Proposta para 05.1 — exigir avanço de um jogo em toda diferença por partida, além dos filtros anteriores. Manter as linhas e bloquear a atribuição individual dos pares ambíguos. Revisar separadamente a participação na abertura de 2025. Nenhuma alteração nas features de validação ou teste.
+
+## 03.13.1 · Regra aprovada e aplicada em 03.12 e 05.1–05.3
+
+Aplicar as [regras de reconstrução](regras-cartola.md) em cópia e preservar o bruto. Esta decisão substitui o uso exclusivamente simulado dos zeros. Conferir que nenhuma diferença de várias partidas alimenta os scouts. Foram bloqueados 244 registros de jogadores com participação confirmada na rodada 2 de 2025.
+
+No treino de 2023–2024, 16.600 pares válidos produziram 133.153 zeros inferidos em 19 ações. Comparar com a versão sem inferência, mantendo as primeiras contagens. Dos 11.576 perfis elegíveis, a cobertura de gols passou de 6.861 para 11.576 e a de assistências de 6.247 para 11.576. Nos mesmos perfis com média anterior, gols por jogo passaram de 0,2137 para 0,1365 e assistências de 0,1935 para 0,1042. Cobertura por perfil não garante histórico completo.
+
+#### 03.14.1 — Auditoria das datas dos pares
+
+Primeiro bloco executado no notebook. Dos 37.952 pares aprovados na 03.12, 36.700 têm datas em ordem civil e 1.252 têm data da partida atual igual ou anterior à do registro anterior. Nenhum par ficou com data ausente. O recorte de sensibilidade com até sete dias nas duas rodadas contém 27.627 pares. A aproximação de disponibilidade usa o dia seguinte ao maior fechamento entre as duas rodadas. O CSV não informa o momento de publicação. A duração da rodada não determina exclusão.
+
+Os resultados são de diagnóstico e não alteram a base intermediária neste bloco. A propagação das restrições aos perfis por data de corte e a auditoria da evidência de identidade seguem no restante da 03.14.
+
+#### 03.14.2 — Evidência de identidade antes da avaliação
+
+A 03.10 preserva a data completa da transferência. A 03.14.2 cruza a primeira disponibilidade do nome ou apelido com a evidência do clube na temporada, quando exigida. Para apelidos que exigem duas temporadas, vale a segunda confirmação anual. A data da transferência aproxima a divulgação do evento e o dia após o fim da rodada aproxima a disponibilidade no Cartola. O cadastro nominal e a unicidade dos candidatos são retrospectivos.
+
+Em 4.727 avaliações, os 364 pares aceitos respondem por 1.995 avaliações retrospectivas. Em 1.255 a evidência antecede o corte (148, 333, 464 e 310 de 2023 a 2026). As demais 740 ficam sinalizadas. Todos os pares possuem data calculada. Com o histórico preliminar da 03.11 a cobertura passa de 1.226 para 960. Consultar auditoria_id e avaliacoes_id no notebook. A revalidação dos perfis e o requisito de dez atuações permanecem pendentes.
+
+#### 03.14.3 — Aplicação e revalidação
+
+A 03.12 prepara a reconstrução e a 03.14.3 publica a cópia auditada após conferir sua leitura, chaves e bloqueios. A base contém 114.287 linhas. Dos 37.952 pares inicialmente aceitos, 1.252 perdem os scouts derivados por ordem civil incompatível. Restam 36.700, dos quais 16.032 no treino. Participações e contadores brutos são preservados. O campo motivo_antes_calendario permite conferir a decisão original.
+
+O campo disponibilidade_acumulada usa a maior disponibilidade estimada até a rodada por atleta e temporada. Em 24.202 pares válidos, esse limite supera o da própria rodada. A próxima revisão de 05.2 deve aplicar o limite aos perfis e medir a sensibilidade ao atraso. As saídas anteriores de 04 e 05 ainda refletem a versão pré-calendário.
+
+Das 4.727 avaliações, 2.732 aguardam identidade, 740 dependem de confirmação tardia e 295 carecem de participação anterior entre os vínculos disponíveis. A base_euros_preliminar contém 960 avaliações únicas por jogador e data. O vínculo depende de cadastro retrospectivo e datas estimadas. Exigir o histórico completo disponível antes da avaliação e pelo menos dez atuações ao formar os perfis. Resultados apresentados para revalidação da Etapa 03.
+
+## Revalidação após a 03.14.3
+
+O usuário validou a 03.14.3. A revisão da Etapa 03 foi encerrada. O efeito da data estimada consta na 05.2.

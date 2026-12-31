@@ -1,23 +1,24 @@
 # ⚽ Soccer Finance
 
-Projeto de ciência de dados para estimar salários e valores de mercado de jogadores e avaliar, por equipe, como os gastos com o elenco se comparam ao desempenho em campo.
+**O que um atleta precisa entregar para justificar seu custo quando analisamos seu desempenho técnico?**
 
-## 🚨 Problema de negócio
+O projeto usa o desempenho no Brasileirão para estimar uma referência individual de mercado. A rota principal estima cartoletas (C$) pelos scouts e calibra essas previsões em euros com avaliações históricas do Transfermarkt. Uma regressão direta em euros e a mediana por posição servem de comparação.
 
-Um clube paga salários para manter seus jogadores e, em algumas contratações, paga uma taxa de transferência. Uma avaliação de mercado estima quanto um jogador vale em determinada data. Cada um desses valores ajuda a responder uma pergunta diferente sobre o custo de montar um elenco.
+A aplicação prevista mostrará uma faixa em euros, a diferença para a pedida e a classificação abaixo, dentro ou acima da faixa. Salários, taxas de transferência e análises agregadas por clube ficam para estudos futuros.
 
-**Pergunta central:** em relação a jogadores comparáveis, quais atletas custam mais ou menos do que seu desempenho em campo sugere? Como essas diferenças se acumulam por clube?
+## Planejamento pelo CRISP-DM
 
-**Minha tarefa:** construir referências de remuneração e valor de mercado que ajudem a identificar casos de possível subprecificação ou superprecificação.
+| Etapas | Entrega |
+| --- | --- |
+| 01–05 | Definição do problema, funções, qualidade, hipóteses e perfis esportivos |
+| 06.1–06.3 | Distribuições, cinco hipóteses esportivas e associações entre variáveis |
+| 06.4 | Investigação da equivalência entre cartoletas observadas e euros |
+| 07–08 | Preparação das bases, cortes temporais e seleção de variáveis |
+| 09–10 | Comparação esportiva, calibração financeira, regressão direta e ajustes |
+| 11–12 | Avaliação final, impacto nas recomendações e retorno financeiro |
+| 13 | Aplicação, API e conversão de euros para outras moedas |
 
-## 🗺️ Planejamento da solução
-
-1. Reunir dados de desempenho, contratos, valores de mercado e transferências. Registrar fonte, data e cobertura de cada medida.
-2. Estimar salários e valores de mercado com modelos separados. Usar posição, minutos, liga e temporada para comparar jogadores em contextos semelhantes. Comparar os modelos com uma referência simples obtida de temporadas anteriores.
-3. Validar as estimativas em temporadas futuras em relação ao treino. Investigar os casos em que o valor observado fica acima ou abaixo da faixa esperada.
-4. Agregar os resultados por equipe e temporada para comparar a folha salarial e o valor de mercado do elenco com as respectivas referências. A análise de taxas efetivamente pagas depende da cobertura dos dados de transferências.
-
-O [plano metodológico](docs/metodologia.md) detalha os alvos, a validação temporal e a interpretação das diferenças.
+Consulte a [metodologia](docs/metodologia.md), o [fluxo das 13 etapas](AGENTS.md) e o [notebook](notebooks/soccer_finance.ipynb).
 
 ## 🛠️ Desenvolvimento
 
@@ -54,7 +55,7 @@ py -3.13 -m venv .venv
 
 ### Dados do piloto do Brasileirão
 
-O piloto usa os scouts e a pontuação por rodada de `data/raw/cartola/`, o CSV parcial de 2026 em `data/raw/sofascore/` e as tabelas de valores de mercado e taxas divulgadas em `data/raw/transfermarkt/`. Use `BRA1` para identificar a Série A brasileira no Transfermarkt.
+O piloto usa `data/raw/cartola/dataset_cartola_raw.csv` (2023–2026) e `data/raw/transfermarkt/player_valuations.csv.gz` (avaliações BRA1). A cobertura financeira de 2026 vai até 26/05. Consulte as [regras do Cartola](docs/regras-cartola.md). O SofaScore é uma fonte complementar para expansão.
 
 Os scouts do Cartola definem as métricas do piloto. Para expandir a outras ligas, registre os dados por jogador e partida e confira a definição de cada scout antes de aplicar os pesos do Cartola da temporada escolhida. Métricas sem equivalente confirmado ficam ausentes. Compare a pontuação calculada com a pontuação publicada nas rodadas do Brasileirão com cobertura nas duas fontes.
 
@@ -72,13 +73,11 @@ Salve os arquivos originais em `data/raw/sofascore/` e registre liga, temporada,
 
 Na versão 4.5.0, o Brasileirão fica fora do catálogo de coleta por liga do módulo SofaScore. O método por partida aceita um ID ou URL do SofaScore e pode ser avaliado para complementar o piloto em uma coleta autorizada.
 
-## 📊 Resultados
+## 📊 Estado do projeto
 
-A estrutura do projeto, o ambiente Python e a metodologia inicial estão preparados. As bases brutas do piloto foram baixadas localmente. A integração dos dados, o treinamento e os resultados empíricos ainda estão pendentes.
+As etapas 01–05 foram validadas. O treino tem 11.576 perfis acumulados com pelo menos dez participações. As 506 avaliações financeiras candidatas de treino exigiam apenas uma participação anterior. A [Etapa 06](docs/etapa-06-plan.md) recalculará a cobertura com a regra atual.
 
-## ✅ Conclusões
-
-A primeira etapa da investigação é confirmar quais fontes oferecem histórico de desempenho, remuneração e valores de mercado com datas e cobertura comparáveis. Onde houver salários estimados ou taxas de transferência não divulgadas, a análise vai explicitar a qualidade da fonte e a cobertura.
+Ainda não há uma taxa validada de euros por cartoleta. Os [controles de circularidade financeira](docs/metodologia.md#risco-de-circularidade-financeira) separam as avaliações usadas no ajuste das usadas para medir o erro.
 
 ## 👨‍💻 Autor
 
